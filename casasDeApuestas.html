@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-179752301-1"></script>
@@ -34,6 +34,8 @@
         }
 
     </style>
+  <link rel="stylesheet" href="css/juego-responsable.css">
+  <link rel="stylesheet" href="css/mejoras.css">
 </head>
 <body>
  <!--================Header Menu Area =================-->
@@ -53,7 +55,7 @@
               <ul class="nav navbar-nav menu_nav justify-content-center">
                 <li class="nav-item "><a class="nav-link" href="index.html">Bonos de apuestas</a></li>
                 <li class="nav-item "><a class="nav-link" href="BonosCasino.html">Bonos de casino</a></li>
-                  <li class="nav-item"><a class="nav-link" href="casasDeApuestas.html">Casas de apuestas</a></li>
+                  <li class="nav-item"><a class="nav-link" href="casasDeApuestas.html" aria-current="page">Casas de apuestas</a></li>
                   <li class="nav-item"><a class="nav-link" href="consejos.html">Consejos</a>
                   <li class="nav-item submenu dropdown">
                       <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
@@ -1583,19 +1585,26 @@
 
 
    <!--================ Start Footer Area =================-->
-   <footer class="footer-area section-padding"  style="left: 0;bottom: 0;right:0;">
-    
-    <div class="footer-bottom d-flex justify-content-center align-items-center flex-wrap">
-        <p class="footer-text m-0">
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            <b>
-                Copyright &copy;
-                <script>document.write(new Date().getFullYear());</script> All rights reserved
-            </b>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-        </p>
+   <footer class="footer-area section-padding"  style="left: 0;bottom: 0;right:0;" data-jr-footer>
+  <div class="jr-footer-inner">
+    <nav class="jr-footer-nav" aria-label="Pie de p&aacute;gina">
+      <a href="index.html">Bonos de apuestas</a>
+      <a href="BonosCasino.html">Bonos de casino</a>
+      <a href="consejos.html">Consejos</a>
+      <a href="contact.html">Informaci&oacute;n</a>
+    </nav>
+    <a class="jr-autorizado" href="https://www.ordenacionjuego.es/" target="_blank" rel="noopener">Juego Autorizado</a>
+    <div class="jr-footer-msg">
+      <span class="jr-badge-18">+18</span>
+      <span class="jr-footer-risk">La ludopat&iacute;a es un riesgo del juego</span>
+      <span>Solo para mayores de 18 a&ntilde;os</span>
+      <a href="https://www.juegoseguro.es" target="_blank" rel="noopener">www.juegoseguro.es</a>
     </div>
-</footer>
+    <p class="jr-footer-copy">
+      Copyright &copy; <script>document.write(new Date().getFullYear());</script> All rights reserved
+    </p>
+  </div>
+  </footer>
 <!--================ End Footer Area =================-->
 
   <script src="vendors/jquery/jquery-3.2.1.min.js"></script>
@@ -1605,5 +1614,6 @@
   <script src="js/mail-script.js"></script>
   <script src="js/main.js"></script>
 
+  <script src="js/juego-responsable.js"></script>
 </body>
 </html> 

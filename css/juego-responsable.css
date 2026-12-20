@@ -1,0 +1,167 @@
+/*
+ * Mensajes de juego responsable y prohibicion a menores
+ * Resolucion de 18 de septiembre de 2026 de la DGOJ
+ * Ver js/juego-responsable.js
+ */
+
+/* Insignia +18 */
+.jr-badge-18 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 2.4em;
+  height: 2.4em;
+  padding: 0 .3em;
+  box-sizing: border-box;
+  border: .15em solid currentColor;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: .85em;
+  line-height: 1;
+}
+
+/* ---------- Aviso emergente ---------- */
+body.jr-modal-open { overflow: hidden; }
+
+.jr-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .8);
+}
+
+/* 56vw x 28vh = 15,7 % del area visible (minimo exigido: 15 %) */
+.jr-modal {
+  position: relative;
+  box-sizing: border-box;
+  width: 56vw;
+  min-height: 28vh;
+  max-height: 92vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.5rem 4rem;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+  font-size: clamp(1rem, 1.6vw, 1.6rem);
+  line-height: 1.35;
+}
+.jr-modal-risk { font-weight: 800; font-size: 1.25em; }
+.jr-modal-line { display: block; }
+.jr-modal-age {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  margin-top: .6em;
+  font-weight: 700;
+}
+.jr-modal-age .jr-badge-18 { color: #c8102e; }
+.jr-modal-url { margin-top: .4em; font-weight: 600; }
+.jr-modal-url a { color: #0b5ed7; text-decoration: underline; }
+
+.jr-modal-close {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: .45em 1.2em;
+  border: 0;
+  border-radius: 6px;
+  background: #212529;
+  color: #fff;
+  font-size: .8em;
+  cursor: pointer;
+}
+.jr-modal-close:disabled { background: #6c757d; cursor: not-allowed; }
+.jr-modal-close:focus-visible,
+.jr-modal-url a:focus-visible { outline: 3px solid #ff9907; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  /* 90vw x 17.5vh = 15,75 % */
+  .jr-modal { width: 90vw; min-height: 17.5vh; font-size: clamp(.95rem, 4vw, 1.2rem); }
+}
+
+/* ---------- Banda inferior en tarjetas / banners ---------- */
+.bet-card.jr-has-band {
+  min-height: 190px;
+  padding-bottom: 56px !important;
+}
+.jr-band {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 30%;            /* minimo exigido: 15 % del alto */
+  min-height: 48px;
+  z-index: 3;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #000;
+  color: #fff;
+  text-align: left;
+  font-size: 10.5px;
+  line-height: 1.25;
+  cursor: default;
+}
+.jr-band .jr-badge-18 { color: #fff; font-size: 11px; }
+.jr-band-body { min-width: 0; }
+.jr-band-risk { font-weight: 700; }
+.jr-band-link { color: #ffd34d; text-decoration: underline; cursor: pointer; }
+.jr-band-link:focus-visible { outline: 2px solid #ff9907; }
+
+/* El boton "Visitar la web" no debe tapar la banda en ningun momento */
+.bet-card.jr-has-band .bet-card-overlay { z-index: 2; }
+.bet-card.jr-has-band:hover .bet-card-overlay { bottom: 30%; }
+
+/* ---------- Footer ---------- */
+.footer-area[data-jr-footer] { padding: 28px 0; background: #000 !important; }
+.jr-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  text-align: center;
+  color: #fff;
+}
+.jr-autorizado {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-decoration: none;
+}
+.jr-autorizado:hover { background: #fff; color: #000; }
+.jr-footer-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  max-width: 900px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.jr-footer-msg .jr-badge-18 { color: #fff; }
+.jr-footer-risk { font-weight: 700; }
+.jr-footer-msg a { color: #ffd34d; text-decoration: underline; }
+.jr-footer-copy { margin: 0; font-size: 12px; color: #bbb; }
+
+/* Footers que estaban fijados abajo con position:absolute: ahora son mas altos, que fluyan con la pagina */
+.footer-area[data-jr-footer] { position: relative !important; }
